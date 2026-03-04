@@ -8,9 +8,9 @@ payments as (
 
     select
         order_id,
-        sum(amount_cents) as amount_cents
+        sum(amount) as amount
 
-    from {{ ref('stg_stripe__payments') }}
+    from {{ ref('stg_stripe__payment') }}
 
     group by 1
 
@@ -21,7 +21,7 @@ final as (
     select
         orders.order_id,
         orders.customer_id,
-        coalesce(payments.amount_cents, 0) / 100.0 as amount
+        coalesce(payments.amount, 0) as amount
 
     from orders
 

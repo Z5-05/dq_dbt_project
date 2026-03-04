@@ -1,0 +1,10 @@
+version: 2
+
+# BigQuery: database is dbt-tutorial (not raw)
+sources:
+  - name: jaffle_shop
+    database: dbt-tutorial
+    schema: jaffle_shop
+    tables:
+      - name: customers
+      - name: orders
