@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: stg_stripe__payments
+    description: Stripe payment records, one per payment
+    columns:
+      - name: payment_id
+        description: Primary key
+        data_tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: Foreign key to orders
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_jaffle_shop__orders')
+                field: order_id
+      - name: amount_cents
+        description: Payment amount in cents

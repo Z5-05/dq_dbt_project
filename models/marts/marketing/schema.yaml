@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: One record per customer, with order summary and lifetime value
+    columns:
+      - name: customer_id
+        description: Primary key
+        data_tests:
+          - unique
+          - not_null
+      - name: first_order_date
+        description: NULL when a customer has not yet placed an order.
+      - name: lifetime_value
+        description: Total amount the customer has spent at jaffle_shop (in dollars)
