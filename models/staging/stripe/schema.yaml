@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_stripe__payment
+    description: Staged Stripe payment data. One row per payment; amount in dollars.
+    columns:
+      - name: payment_id
+        description: Primary key for the payment (Stripe payment id).
+        data_tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: Foreign key to stg_jaffle_shop__orders.order_id.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_jaffle_shop__orders')
+                field: order_id
+      - name: payment_method
+        description: Payment method used (e.g. credit_card, coupon).
+      - name: status
+        description: Payment status in Stripe.
+      - name: amount
+        description: "{{ doc('payment_amount') }}"
+      - name: created_at
+        description: Timestamp when the payment was created in Stripe.

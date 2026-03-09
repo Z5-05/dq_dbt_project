@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: One record per order with payment amount
+    columns:
+      - name: order_id
+        description: Primary key
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: Foreign key to customers
+        data_tests:
+          - not_null
+      - name: amount
+        description: Total payment amount for the order in dollars
